@@ -5,6 +5,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
@@ -46,7 +47,16 @@ public class SecurityConfig {
         httpSecurity.csrf(AbstractHttpConfigurer::disable) //отключаем защиту от csrf-атак (для REST возможно и не нужна защита от CSRF-атак)
                 .authorizeHttpRequests(authorize -> authorize
                         .requestMatchers("/api/books/public").permitAll() // Запросы по этому пути не требуют аутентификацию
-                        .requestMatchers("/api/books", "/api/books/count").permitAll() // Запросы по этому пути не требуют аутентификацию
+                        .requestMatchers("/api/users").hasAuthority("PERM_LIBRARIAN")
+                        .requestMatchers("/api/users/**").hasAuthority("PERM_LIBRARIAN")
+                        .requestMatchers(HttpMethod.POST,"/api/books").hasAuthority("PERM_LIBRARIAN")
+                        .requestMatchers(HttpMethod.POST,"/api/books/**").hasAuthority("PERM_LIBRARIAN")
+                        .requestMatchers(HttpMethod.PUT,"/api/books").hasAuthority("PERM_LIBRARIAN")
+                        .requestMatchers(HttpMethod.PUT,"/api/books/**").hasAuthority("PERM_LIBRARIAN")
+                        .requestMatchers(HttpMethod.DELETE,"/api/books").hasAuthority("PERM_LIBRARIAN")
+                        .requestMatchers(HttpMethod.DELETE,"/api/books/**").hasAuthority("PERM_LIBRARIAN")
+                        .requestMatchers(HttpMethod.GET,"/api/books").hasAuthority("PERM_READER")
+                        .requestMatchers(HttpMethod.GET,"/api/books/**").hasAuthority("PERM_READER")
                         .requestMatchers("/api/oauth/**", "/swagger-ui/**", "/v3/api-docs/**", "/swagger-ui.html").permitAll()
                         .anyRequest().authenticated() // Все остальные запросы требуют аутентификаци
                 )

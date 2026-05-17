@@ -24,7 +24,6 @@ public class BookController {
 
     // Создание книги
     @PostMapping
-    //@PreAuthorize("hasAuthority('PERM_LIBRARIAN')")
     public ResponseEntity<Book> createBook(@RequestBody Book book) {
         Book createdBook = bookService.createBook(book);
         return new ResponseEntity<>(createdBook, HttpStatus.CREATED);
@@ -32,14 +31,12 @@ public class BookController {
 
     // Получение всех книг
     @GetMapping
-    //@PreAuthorize("hasAuthority('PERM_READER')")
     public List<Book> getAllBooks() {
         return bookService.getAllBooks();
     }
 
     // Получение книги по ID
     @GetMapping("/{id}")
-    //@PreAuthorize("hasAuthority('PERM_READER')")
     public ResponseEntity<Book> getBookById(@PathVariable Long id) {
         Book book = bookService.getBookById(id);
         return ResponseEntity.ok(book);
@@ -61,7 +58,6 @@ public class BookController {
 
     // Обновление книги
     @PutMapping("/{id}")
-    //@PreAuthorize("hasAuthority('PERM_LIBRARIAN')")
     public ResponseEntity<Book> updateBook(@PathVariable Long id, @RequestBody Book book) {
         Book updatedBook = bookService.updateBook(id, book);
         return ResponseEntity.ok(updatedBook);
@@ -69,7 +65,6 @@ public class BookController {
 
     // Удаление книги
     @DeleteMapping("/{id}")
-    //@PreAuthorize("hasAuthority('PERM_LIBRARIAN')")
     public ResponseEntity<Void> deleteBook(@PathVariable Long id) {
         bookService.deleteBook(id);
         return ResponseEntity.noContent().build();
