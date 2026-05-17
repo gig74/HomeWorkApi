@@ -1,29 +1,29 @@
 REM Запрашиваем информацию обо всех пользователях
-curl -X GET -k https://10.2.10.61:8443/api/users -u system:manager -H "Content-Type: application/json"
+curl -X GET -k https://localhost:8443/api/users -u system:manager -H "Content-Type: application/json"
 
 REM Создаём нового пользователя
-curl -X POST -k https://10.2.10.61:8443/api/users -u system:manager -H "Content-Type: application/json" -d "{\"id\":0,\"username\":\"testuser\",\"hashPassword\":\"test123\",\"name\":\"Джон\",\"surname\":\"Смит\",\"phone\":\"555-55-55\",\"isAdmin\":false}"
+curl -X POST -k https://localhost:8443/api/users -u system:manager -H "Content-Type: application/json" -d "{\"id\":0,\"username\":\"testuser\",\"hashPassword\":\"test123\",\"name\":\"Джон\",\"surname\":\"Смит\",\"phone\":\"555-55-55\",\"isAdmin\":false}"
 
 REM Запрашиваем новым пользователем информацию по всем книгам и их количеству
-curl -X GET -k https://10.2.10.61:8443/api/books -u testuser:test123 -H "Content-Type: application/json"
-curl -X GET -k https://10.2.10.61:8443/api/books/count -u testuser:test123 -H "Content-Type: application/json"
+curl -X GET -k https://localhost:8443/api/books -u testuser:test123 -H "Content-Type: application/json"
+curl -X GET -k https://localhost:8443/api/books/count -u testuser:test123 -H "Content-Type: application/json"
 
 REM Делаем нового пользователя администратором
-curl -X PUT -k https://10.2.10.61:8443/api/users/setadmin -u system:manager -H "Content-Type: application/json" -d "{\"username\":\"testuser\",\"isAdmin\":true}"
+curl -X PUT -k https://localhost:8443/api/users/setadmin -u system:manager -H "Content-Type: application/json" -d "{\"username\":\"testuser\",\"isAdmin\":true}"
 
 REM Запрашиваем информацию обо всех пользователях от нового пользователя
-curl -X GET -k https://10.2.10.61:8443/api/users -u testuser:test123 -H "Content-Type: application/json"
+curl -X GET -k https://localhost:8443/api/users -u testuser:test123 -H "Content-Type: application/json"
 
 REM Создаём новую книгу
-curl -X POST -k https://10.2.10.61:8443/api/books -u system:manager -H "Content-Type: application/json" -d "{\"id\":0,\"inventoryNumber\":\"202600000005\",\"title\":\"Три поросёнка\",\"author\":\"Сергей Владимирович Михалков\",\"publisher\":\"Hachette\",\"publicationYear\":\"2018\",\"createdAt\":\"2026-04-03T15:15:16.576226\"}"
+curl -X POST -k https://localhost:8443/api/books -u system:manager -H "Content-Type: application/json" -d "{\"id\":0,\"inventoryNumber\":\"202600000005\",\"title\":\"Три поросёнка\",\"author\":\"Сергей Владимирович Михалков\",\"publisher\":\"Hachette\",\"publicationYear\":\"2018\",\"createdAt\":\"2026-04-03T15:15:16.576226\"}"
 
 REM Ищем книги (безо всякой авторизации), где автор соответствует шаблону '%иха%'
 curl -k "https://localhost:8443/api/books/public?authorPattern=%D0%B8%D1%85%D0%B0&inventoryNumberPattern=&titlePattern="
 
 REM Пример изменения пароля
-curl -X PUT -k https://10.2.10.61:8443/api/users/password -u system:manager -H "Content-Type: application/json" -d "{\"username\":\"John2\",\"password\":\"user1234567\"}"
-curl -X GET -k https://10.2.10.61:8443/api/books -u John2:user1234567 -H "Content-Type: application/json"
+curl -X PUT -k https://localhost:8443/api/users/password -u system:manager -H "Content-Type: application/json" -d "{\"username\":\"John2\",\"password\":\"user1234567\"}"
+curl -X GET -k https://localhost:8443/api/books -u John2:user1234567 -H "Content-Type: application/json"
 
-curl -X GET -k https://10.2.10.61:8443/api/books -H "Content-Type: application/json"
+curl -X GET -k https://localhost:8443/api/books -H "Content-Type: application/json"
 
-curl -X POST -k https://10.2.10.61:8443/api/books -H "Content-Type: application/json" -d "{\"id\":0,\"inventoryNumber\":\"202600000005\",\"title\":\"Три поросёнка\",\"author\":\"Сергей Владимирович Михалков\",\"publisher\":\"Hachette\",\"publicationYear\":\"2018\"}"
+curl -X POST -k https://localhost:8443/api/books -H "Content-Type: application/json" -d "{\"id\":0,\"inventoryNumber\":\"202600000005\",\"title\":\"Три поросёнка\",\"author\":\"Сергей Владимирович Михалков\",\"publisher\":\"Hachette\",\"publicationYear\":\"2018\"}"

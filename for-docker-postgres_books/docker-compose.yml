@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15-alpine         # используем легковесный образ
+    container_name: postgres_books
+    environment:
+      POSTGRES_DB: books_db           # имя БД при создании
+      POSTGRES_USER: book_user        # имя пользователя
+      POSTGRES_PASSWORD: password_book_user   # задайте свой пароль
+    volumes:
+      - postgres_data:/var/lib/postgresql/data   # постоянное хранилище данных
+      - ./init-scripts:/docker-entrypoint-initdb.d   # скрипты инициализации
+    ports:
+      - "5432:5432"                   # проброс порта (хост:контейнер)
+    restart: no
+
+volumes:
+  postgres_data:
