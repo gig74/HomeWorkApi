@@ -24,5 +24,4 @@ public class OpenAPIConfig {
                                 .type(SecurityScheme.Type.HTTP)
                                 .scheme("basic")));
     }
-
 }

@@ -48,13 +48,6 @@ public class UserService {
         return new User(userEntity);
     }
 
-    public User getUserByIdWithHashPwd(Long id) {
-        Optional<UserEntity> userEntityOptional = userRepository.findById(id);
-        if (!userEntityOptional.isPresent())
-            new RuntimeException("User not found");
-        return new User(userEntityOptional.get());
-    }
-
     @Transactional
     public User updateUser(Long id, User userDetails) {
         UserEntity userEntity = new UserEntity(getUserByIdWithHashPwd(id));
@@ -100,6 +93,14 @@ public class UserService {
 
     public long getUserCount() {
         return userRepository.count();
+    }
+
+
+    private User getUserByIdWithHashPwd(Long id) {
+        Optional<UserEntity> userEntityOptional = userRepository.findById(id);
+        if (!userEntityOptional.isPresent())
+            new RuntimeException("User not found");
+        return new User(userEntityOptional.get());
     }
 
     private UserEntity clearHashPassword(UserEntity userEntity) {

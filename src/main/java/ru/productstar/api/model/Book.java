@@ -9,7 +9,7 @@ import java.time.LocalDateTime;
 
 @Data
 @NoArgsConstructor
-@Schema(description = "Entity для книги")
+@Schema(description = "Книги")
 public class Book
 {
     public Book(BookEntity bookEntity) {

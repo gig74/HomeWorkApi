@@ -72,7 +72,6 @@ public class BookController {
 
     // Количество книг
     @GetMapping("/count")
-    @SecurityRequirements // Для отключения значка замка в swagger на публичном методе
     public long getBookCount() {
         return bookService.getBookCount();
     }

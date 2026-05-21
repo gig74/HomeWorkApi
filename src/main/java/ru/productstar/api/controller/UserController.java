@@ -32,7 +32,6 @@ public class UserController {
 
     // Получение всех пользователей
     @GetMapping
-    //@SecurityRequirement(name = "basicAuth") // Ссылаемся на имя из шага 1
     public List<User> getAllUsers() {
         return userService.getAllUsers();
     }

@@ -6,7 +6,6 @@ import ru.productstar.api.entity.BookEntity;
 import ru.productstar.api.model.Book;
 import ru.productstar.api.repository.BookRepository;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;

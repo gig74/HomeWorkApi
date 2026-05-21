@@ -14,17 +14,6 @@ import javax.sql.DataSource;
 @EnableTransactionManagement // не обязателен, уже вроде есть в @SpringBootApplication, но не помешает
 @Profile("qa")
 public class RealPostgresConfig {
-
-//    @Bean
-//    public NamedParameterJdbcTemplate namedParameterJdbcTemplate(DataSource dataSource) {
-//        return new NamedParameterJdbcTemplate(dataSource);
-//    }
-
-//    @Bean
-//    public PlatformTransactionManager transactionManager(DataSource dataSource) {
-//        return new DataSourceTransactionManager(dataSource);
-//    }
-
     @Bean
     public PlatformTransactionManager transactionManager(EntityManagerFactory emf) {
         JpaTransactionManager tm = new JpaTransactionManager();

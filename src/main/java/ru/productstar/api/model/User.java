@@ -7,6 +7,7 @@ import ru.productstar.api.entity.UserEntity;
 
 @Data
 @NoArgsConstructor
+@Schema(description = "Пользователи")
 public class User {
     @Schema(description = "Уникальный идентификатор пользователя", example = "1")
     private Long id;

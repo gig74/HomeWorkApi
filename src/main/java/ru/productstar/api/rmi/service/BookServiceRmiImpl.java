@@ -1,7 +1,5 @@
 package ru.productstar.api.rmi.service;
 
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Service;
 import ru.productstar.api.model.Book;
 import ru.productstar.api.service.BookService;
 import ru.productstar.shared.rmi.dto.BookRmi;
@@ -12,20 +10,19 @@ import java.rmi.server.UnicastRemoteObject;
 import java.util.List;
 import java.util.stream.Collectors;
 
-//extends UnicastRemoteObject
-//@Service
-public class BookServiceRmiImpl extends UnicastRemoteObject  implements BookServiceRmi {
+// UnicastRemoteObject использован в RMIConfig для настройки, здесь наследовать поэтому не надо
+public class BookServiceRmiImpl   implements BookServiceRmi {
 
     private final BookService bookService;
 
-
-    public BookServiceRmiImpl(BookService bookService) throws RemoteException {
+    public BookServiceRmiImpl(BookService bookService){
         super(); // обязательно
         this.bookService = bookService;
     }
 
     @Override
     public List<BookRmi> getAllBooks() throws RemoteException {
+        System.out.println("Call to getAllBooks");
         return bookService.getAllBooks().stream().map(this::toDTO).collect(Collectors.toList());
     }
 
